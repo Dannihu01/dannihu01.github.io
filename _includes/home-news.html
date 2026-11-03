@@ -1,0 +1,43 @@
+{% assign home_news = site.news | sort: "date" | reverse %}
+<ul class="home-news-list" id="home-news-list">
+  {% for news in home_news limit:include.limit %}
+    <li>
+      <time datetime="{{ news.date | date: '%Y-%m-%d' }}">{{ news.date | date: "%b %Y" }}</time>
+      <div class="home-news-entry">
+        <h3 class="home-news-title">{{ news.title }}</h3>
+        <p class="home-news-snippet">{{ news.content | strip_html | strip_newlines | truncatewords: 24, "…" }}</p>
+        <div class="home-news-content" id="home-news-{{ forloop.index }}">
+          {{ news.content }}
+          {% if news.image %}
+            <img src="{{ news.image | relative_url }}" alt="{{ news.image_alt | default: news.title | escape }}" loading="lazy">
+            {% if news.image_credit %}<p class="home-news-credit">{{ news.image_credit }}</p>{% endif %}
+          {% endif %}
+        </div>
+        <div class="home-news-actions">
+          <button class="home-news-toggle" type="button" aria-expanded="false" aria-controls="home-news-{{ forloop.index }}">Read more</button>
+          {% if news.publication_url and news.publication_url != "" %}
+            {% assign is_external = news.publication_url | slice: 0, 4 %}
+            <a class="home-news-link" href="{% if is_external == 'http' %}{{ news.publication_url }}{% else %}{{ news.publication_url | relative_url }}{% endif %}">{{ news.link_label | default: "Related link" }}{% if is_external == 'http' %}<span aria-hidden="true"> ↗</span>{% else %}<span aria-hidden="true"> →</span>{% endif %}</a>
+          {% endif %}
+        </div>
+      </div>
+    </li>
+  {% endfor %}
+</ul>
+<script>
+  /* Collapse each item to its preview; the toggle sits below the text so
+     "Show less" appears where "Read more" was. Without JS, items show in full. */
+  (function () {
+    var list = document.getElementById('home-news-list');
+    if (!list) return;
+    list.classList.add('is-collapsible');
+    list.querySelectorAll('.home-news-toggle').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var open = btn.getAttribute('aria-expanded') !== 'true';
+        btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        btn.textContent = open ? 'Show less' : 'Read more';
+        btn.closest('.home-news-entry').classList.toggle('is-open', open);
+      });
+    });
+  })();
+</script>

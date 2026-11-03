@@ -6,17 +6,17 @@ published: true
 ---
 
 <div class="publications-container">
-  <h1>Publications</h1>
-
-  <p>More information about publications can be found on my <a href="https://scholar.google.com/citations?user=AUVET5QAAAAJ&hl" target="_blank">Google Scholar profile</a>.</p>
+  <h1 class="page-title">Publications</h1>
+  <p class="page-lead">For citation counts and preprints, see my <a href="https://scholar.google.com/citations?user={{ site.scholar }}">Google Scholar profile</a>.</p>
 
   {% assign sorted_publications = site.publications | sort: 'year' | reverse %}
 
   {% for publication in sorted_publications %}
     <div class="publication-entry" id="publication-{{ publication.title | slugify }}">
-      <div class="publication-venue-bubble">
-        <span class="publication-venue-name">{{ publication.venue_short | default: publication.journal }}</span>
-        <span class="publication-venue-year">{{ publication.year }}</span>
+      {% assign venue = publication.venue_short | default: publication.journal %}
+      <div class="publication-meta">
+        <span class="venue-mark">{{ venue }}</span>
+        <span class="publication-year">{{ publication.year }}</span>
       </div>
 
       <div class="publication-details">
@@ -35,17 +35,17 @@ published: true
 
         <div class="publication-links">
           {% if publication.external_url %}
-            <a href="{{ publication.external_url }}" target="_blank">Paper</a>
+            <a class="btn" href="{{ publication.external_url }}" target="_blank">Paper</a>
           {% endif %}
           {% if publication.abstract %}
             <details class="publication-toggle publication-abstract">
-              <summary>Abstract</summary>
+              <summary class="btn">Abstract</summary>
               <p>{{ publication.abstract }}</p>
             </details>
           {% endif %}
           {% if publication.bibtex %}
             <details class="publication-toggle publication-cite">
-              <summary>Cite</summary>
+              <summary class="btn">Cite</summary>
               <div class="cite-box">
                 <button class="cite-copy" type="button" aria-label="Copy BibTeX">Copy</button>
                 <pre class="cite-bibtex">{{ publication.bibtex }}</pre>

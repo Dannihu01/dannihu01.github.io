@@ -7,9 +7,8 @@ published: true
 
 
 <div class="cv-header">
-  <a class="cv-download" href="{{ '/assets/files/danni_cv.pdf' | relative_url }}" download>
-    Download CV (PDF)
-  </a>
+  <h1 class="page-title">CV</h1>
+  <a class="btn" href="{{ '/assets/files/danni_cv.pdf' | relative_url }}" download>Download PDF</a>
 </div>
 
 <div class="cv-embed">
@@ -18,7 +17,7 @@ published: true
     width="100%"
     height="100%"
     style="border: 0;"
-    title="cv PDF">
+    title="Danniell Hu CV (PDF)">
   </iframe>
 </div>
 

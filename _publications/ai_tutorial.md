@@ -5,6 +5,7 @@ journal: "AI Magazine (AAAI)"
 venue_short: "AI Magazine"
 year: 2025
 featured: true
+takeaway: "A framework for centering human needs, agency, and context throughout AI development."
 bibtex: |
   @article{hu2025human,
   title={Human at the Center: A Framework for Human-Driven AI Development},

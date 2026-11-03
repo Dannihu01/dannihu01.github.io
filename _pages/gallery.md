@@ -6,9 +6,8 @@ permalink: /gallery/
 published: true
 ---
 
-<p class="gallery-intro">
-  Click a tab below to switch galleries and see what I've been up to.
-</p>
+<h1 class="page-title">Gallery</h1>
+<p class="page-lead">Music, travel, food, and everyday life outside the lab.</p>
 
 <div class="tabs" role="tablist" aria-label="Gallery categories">
   <button class="tablink active" onclick="openTab(event, 'orchestra')">Violin & Orchestra</button>

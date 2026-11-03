@@ -42,14 +42,12 @@ $on-laptop:        1000px;
 ========================================= */
 
 :root {
-  --nav-bg-start: #ffffff;
-  --nav-bg-end:   #ffffff;
-  --nav-fg:       #111827;
-  --nav-fg-dim:   #374151;
-  --nav-hover-bg: rgba(0, 0, 0, 0.05);
-  --nav-ring:     #2563eb;
-  --nav-border:   rgba(0, 0, 0, 0.1);
-  --nav-shadow:   0 8px 24px rgba(0, 0, 0, .08);
+  --nav-bg-start: var(--paper);
+  --nav-fg:       var(--ink);
+  --nav-fg-dim:   var(--ink);
+  --nav-hover-bg: var(--wash);
+  --nav-ring:     var(--ink);
+  --nav-border:   var(--rule);
 }
 
 .site-header {
@@ -57,14 +55,8 @@ $on-laptop:        1000px;
   z-index: 1000;
   width: 100%;
   color: var(--nav-fg);
-  background: linear-gradient(180deg, var(--nav-bg-start), var(--nav-bg-end));
-  box-shadow:
-    0 4px 6px rgba(0, 0, 0, 0.15),
-    0 8px 16px rgba(0, 0, 0, 0.12),
-    0 16px 24px rgba(0, 0, 0, 0.10);
-  background-clip: padding-box;
-  -webkit-backdrop-filter: saturate(140%) blur(8px);
-  backdrop-filter: saturate(140%) blur(8px);
+  background: var(--nav-bg-start);
+  border-bottom: 1px solid var(--nav-border);
 }
 
 .nav {
@@ -105,39 +97,23 @@ $on-laptop:        1000px;
   align-items: center;
   gap: .4rem;
   padding: var(--pad-y) var(--pad-x);
-  border-radius: 999px;
+  border-radius: 0;
   color: var(--nav-fg-dim);
+  font-weight: 500;
   text-decoration: none;
   line-height: 1;
-  transition: color .2s ease, background-color .2s ease, transform .15s ease;
-
-  &::after {
-    content: "";
-    position: absolute;
-    left: 50%;
-    bottom: 6px;
-    width: 0;
-    height: 2px;
-    background: currentColor;
-    border-radius: 2px;
-    transform: translateX(-50%);
-    transition: width .18s ease;
-  }
+  transition: background-color .15s ease;
 
   &:hover,
   &:focus-visible {
     background: var(--nav-hover-bg);
     color: var(--nav-fg);
-
-    &::after {
-      width: calc(100% - var(--pad-x) * 2);
-    }
   }
 
   &[aria-current="page"],
   &.is-active {
     color: var(--nav-fg);
-    background: rgba(255, 255, 255, .12);
+    background: var(--nav-hover-bg);
   }
 
   &:focus-visible {
@@ -154,7 +130,7 @@ $on-laptop:        1000px;
   border: 0;
   background: transparent;
   cursor: pointer;
-  border-radius: .6rem;
+  border-radius: 0;
 
   &:focus-visible {
     outline: 2px solid var(--nav-ring);
@@ -188,7 +164,7 @@ $on-laptop:        1000px;
 /* =========================================
    Responsive nav
 ========================================= */
-@media (max-width: 860px) {
+@media (max-width: 859.98px) {
   .nav { height: 60px; }
 
   .nav-toggle {
@@ -201,11 +177,10 @@ $on-laptop:        1000px;
     position: absolute;
     right: clamp(#{$content-pad-min}, 4vw, #{$content-pad-max});
     top: calc(100% + .5rem);
-    background: linear-gradient(180deg, var(--nav-bg-start), var(--nav-bg-end));
+    background: var(--nav-bg-start);
     border: 1px solid var(--nav-border);
-    border-radius: 14px;
+    border-radius: 0;
     padding: .5rem;
-    box-shadow: var(--nav-shadow);
     display: none;
     flex-direction: column;
     min-width: 240px;
@@ -216,7 +191,7 @@ $on-laptop:        1000px;
     width: 100%;
     justify-content: flex-start;
     padding: .7rem .85rem;
-    border-radius: 10px;
+    border-radius: 0;
   }
 
   /* JS toggles .is-open on the <nav> element */
@@ -239,9 +214,11 @@ $on-laptop:        1000px;
 
 @media (prefers-reduced-motion: reduce) {
   #primary-nav.is-open .menu,
-  .menu a::after,
+  .menu a,
   .nav-toggle .bar {
     transition: none !important;
     animation: none !important;
   }
 }
+
+@import 'site';

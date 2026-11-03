@@ -6,11 +6,11 @@ published: true
 ---
 
 <div class="news-archive">
-  <div class="news-section-heading"><h2>News</h2></div>
+  <h1 class="page-title">News</h1>
 
   {% include news-list.html excerpt_words=60 %}
 
-  <p class="news-see-all">
+  <p class="see-all">
     <a href="{{ '/' | relative_url }}">← Back to home</a>
   </p>
 </div>

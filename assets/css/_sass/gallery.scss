@@ -1,268 +1,125 @@
 /* ========================
-   Gallery Page Styles
+   Gallery page — uses tokens from site.scss
 ======================== */
 
-.gallery-intro {
-  text-align: center;
-  margin: 15px auto 36px;
-  max-width: 900px;
-  font-size: 1.1rem;
-  font-weight: 600;
-  color: #222;
-  background: #fafafa;
-  border: 2px solid #e0e0e0;
-  border-radius: 12px;
-  padding: 12px 16px;
-}
-
-/* Tabs */
+/* Tabs: a flat segmented row with an underline for the active tab */
 .tabs {
   display: flex;
-  justify-content: center;
   flex-wrap: wrap;
-  gap: 12px;
-  margin-bottom: 28px;
+  gap: 0 0.25rem;
+  margin: 0 0 2.5rem;
+  border-bottom: 1px solid var(--rule);
 }
 
 .tablink {
-  padding: 16px 28px;
-  font-size: 1.05rem;
-  font-weight: 600;
+  margin-bottom: -1px;
+  padding: 0.75rem 1rem;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  background: transparent;
+  color: var(--muted);
+  font: 500 1rem/1.3 var(--body);
   cursor: pointer;
-  background-color: #f5f5f5;
-  border-radius: 12px;
-  border: 2px solid #ccc;
-  transition:
-    background-color 0.15s ease,
-    border-color 0.15s ease,
-    transform 0.1s ease,
-    box-shadow 0.1s ease;
+  transition: color 0.15s ease, border-color 0.15s ease, background-color 0.15s ease;
 
-  &:hover {
-    background-color: #e9e9e9;
-    border-color: #999;
-    transform: translateY(-1px);
-    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
-  }
-
-  &.active {
-    background-color: #007BFF;
-    color: white;
-    border-color: #007BFF;
-    box-shadow: 0 6px 14px rgba(0, 123, 255, 0.35);
-    transform: translateY(0);
-  }
+  &:hover { color: var(--ink); background: var(--wash); }
+  &.active { color: var(--ink); border-bottom-color: var(--ink); font-weight: 600; }
 }
 
 .tabcontent {
   display: none;
-  text-align: center;
+  &.active { display: block; }
 
-  &.active {
-    display: block;
-  }
+  > h2 { margin: 0 0 0.5rem; font-size: 1.8rem; }
 }
 
-.wedding-credit {
-  margin-bottom: 20px;
-  font-size: 1rem;
-}
+.tab-description, .wedding-credit { margin: 0 0 1.5rem; max-width: 68ch; color: var(--muted); font-size: 0.95rem; }
 
-/* Gallery grid */
+/* Grid */
 .gallery {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  gap: 14px;
-  margin-top: 10px;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 1.5rem 1rem;
+  margin-top: 1rem;
 }
 
 .gallery-item {
-  aspect-ratio: 3 / 4;
-  overflow: hidden;
-  border-radius: 8px;
-  margin-bottom: 16px;
+  margin: 0;
 
   img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: center;
     display: block;
-    cursor: pointer;
-    transition: transform 0.2s;
+    width: 100%;
+    aspect-ratio: 3 / 4;
+    object-fit: cover;
+    cursor: zoom-in;
+    transition: opacity 0.15s ease;
 
-    &:hover {
-      transform: scale(1.02);
-    }
+    &:hover { opacity: 0.88; }
   }
 }
 
-.caption {
-  margin-top: 6px;
-  margin-bottom: 6px;
-}
-
-/* Responsive YouTube embed */
+/* Video */
+.video-figure { margin: 0 0 2rem; }
 .video-embed {
   position: relative;
   width: 100%;
   max-width: 960px;
-  margin: 0 auto;
   aspect-ratio: 16 / 9;
 
-  iframe {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    border: 0;
-    border-radius: 8px;
-  }
+  iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
 }
 
-.video-figure {
-  max-width: 960px;
-  margin: 0 auto 16px;
-  text-align: center;
-
-  .caption {
-    margin-top: 16px;
-    margin-bottom: 16px;
-  }
-}
-
-/* Modal */
+/* Lightbox */
 .modal {
   display: none;
   position: fixed;
-  z-index: 1000;
-  left: 0;
-  top: 0;
-  width: 100%;
-  height: 100%;
-  background-color: rgba(0, 0, 0, 0.9);
+  inset: 0;
+  z-index: 10;
+  background: rgba(20, 28, 42, 0.94);
+  isolation: isolate;
 }
-
-.modal-content {
-  margin: 5vh auto;
-  display: block;
-  max-width: 92vw;
-  max-height: 90vh;
-}
-
+.modal-content { display: block; margin: 5vh auto; max-width: 92vw; max-height: 90vh; }
 .close {
   position: fixed;
-  top: 18px;
-  right: 26px;
-  color: white;
-  font-size: 34px;
-  font-weight: bold;
+  top: 1rem;
+  right: 1.5rem;
+  color: var(--paper);
+  font-size: 2rem;
+  line-height: 1;
   cursor: pointer;
-
-  &:hover {
-    color: #bbb;
-  }
+  &:hover { color: var(--inverse-muted); }
 }
 
-/* Brief description under each tab heading */
-.tab-description {
-  margin: 0 0 1.25rem;
-  color: #555;
-  font-size: 0.95rem;
-}
-
-/* Travel: collapsible destination sections */
-.travel-destination {
-  border: 1px solid #dde7f0;
-  border-radius: 10px;
-  margin-bottom: 0.75rem;
-  overflow: hidden;
-  background: #f8fbff;
-
-  &[open] {
-    background: #fff;
-  }
-}
+/* Travel destinations */
+.travel-destination { border-top: 1px solid var(--rule); }
+.travel-destination:last-of-type { border-bottom: 1px solid var(--rule); }
 
 .travel-destination-title {
   display: flex;
   align-items: center;
-  gap: 0.5rem;
-  padding: 0.85rem 1.1rem;
-  font-weight: 700;
-  font-size: 1.05rem;
-  color: $brand-color;
+  gap: 0.6rem;
+  padding: 1rem 0;
+  color: var(--ink);
+  font: 600 1.15rem/1.3 var(--display);
   cursor: pointer;
-  user-select: none;
   list-style: none;
 
   &::-webkit-details-marker { display: none; }
+  &::before { content: "+"; width: 1rem; font-family: var(--body); font-weight: 400; color: var(--muted); }
+  &:hover { text-decoration: underline; text-underline-offset: 0.22em; }
+}
+.travel-destination[open] .travel-destination-title::before { content: "−"; }
+.travel-destination .gallery-section { padding: 0 0 1.5rem; }
 
-  &::before {
-    content: "▶";
-    font-size: 0.7em;
-    transition: transform 0.2s ease;
-    color: #005fa3;
-  }
+.gallery-page-footer { margin-top: 2.5rem; color: var(--muted); font-size: 0.85rem; }
+
+/* Orchestra and undergrad photos are wide: show them full width, uncropped */
+#undergrad, #orchestra {
+  .gallery { grid-template-columns: minmax(0, 1fr); }
+  .gallery-item img { aspect-ratio: auto; height: auto; object-fit: contain; }
 }
 
-.travel-destination[open] .travel-destination-title::before {
-  transform: rotate(90deg);
-}
-
-.travel-destination .gallery-section {
-  padding: 0.5rem 1rem 1rem;
-}
-
-.gallery-page-footer {
-  text-align: center;
-  margin-top: 20px;
-  font-size: 14px;
-  color: #555;
-}
-
-/* Per-tab layout overrides */
-#undergrad,
-#orchestra {
-  .gallery {
-    grid-template-columns: 1fr;
-    gap: 8px;
-  }
-
-  .gallery-item {
-    aspect-ratio: auto;
-    overflow: visible;
-
-    img {
-      width: 100%;
-      height: auto;
-      object-fit: contain;
-      display: block;
-    }
-  }
-}
-
-#orchestra .video-figure {
-  margin-bottom: 32px;
-}
-
-/* Travel section */
-#travel {
-  h2 {
-    margin-bottom: 4px;
-    color: $brand-color;
-  }
-
-  h5 {
-    margin-top: 0;
-    margin-bottom: 28px;
-    color: $text-color;
-    font-weight: 400;
-  }
-
-  .gallery-section h3 {
-    margin-top: 32px;
-    margin-bottom: 12px;
-    color: $brand-color;
-  }
+@media (max-width: 660px) {
+  .tablink { padding: 0.6rem 0.75rem; font-size: 0.95rem; }
+  .gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem 0.75rem; }
 }

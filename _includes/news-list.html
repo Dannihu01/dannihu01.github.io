@@ -3,6 +3,7 @@
   Params:
     include.limit         — max items to show (omit to show all)
     include.excerpt_words — words before truncation (default 30)
+    include.expandable    — allow full content to be expanded (default false)
 {% endcomment %}
 
 {% assign news_items = site.news | sort: "date" | reverse %}
@@ -16,29 +17,33 @@
   {% for news in news_items %}
     <li class="news-item">
 
-      <time class="news-date" datetime="{{ news.date | date: '%Y-%m-%d' }}">
-        <span class="news-date__month">{{ news.date | date: "%b" }}</span>
-        <span class="news-date__day">{{ news.date | date: "%d" }}</span>
-        <span class="news-date__year">{{ news.date | date: "%Y" }}</span>
-      </time>
+      <time class="news-date" datetime="{{ news.date | date: '%Y-%m-%d' }}">{{ news.date | date: "%b %-d, %Y" }}</time>
 
       <div class="news-body">
         <div class="news-header">
-          <span class="news-title">{{ news.title }}</span>
+          <h2 class="news-title">{{ news.title }}</h2>
           {% if news.acceptance_rate %}
-            <span class="acceptance-rate-badge">{{ news.acceptance_rate }}</span>
+            <span class="pill">{{ news.acceptance_rate }}</span>
           {% endif %}
           {% if news.publication_url and news.publication_url != "" %}
-            <a href="{{ news.publication_url }}" target="_blank" rel="noopener" class="news-read-more">
-              Read more →
-            </a>
+            {% assign is_external = news.publication_url | slice: 0, 4 %}
+            <a href="{% if is_external == 'http' %}{{ news.publication_url }}{% else %}{{ news.publication_url | relative_url }}{% endif %}" class="news-read-more">{{ news.link_label | default: "Related link" }}{% if is_external == 'http' %}<span aria-hidden="true"> ↗</span>{% else %}<span aria-hidden="true"> →</span>{% endif %}</a>
           {% endif %}
         </div>
+
+        {% if include.expandable %}
+          <details class="news-details">
+            <summary>
+              <span class="news-preview news-content">{{ news.content | strip_html | truncatewords: ew }}</span>
+              <span class="news-toggle-label news-toggle-expand">Expand news</span>
+              <span class="news-toggle-label news-toggle-collapse">Collapse news</span>
+            </summary>
+        {% endif %}
 
         {% if news.image %}
           <div class="news-image-wrapper">
             <img src="{{ news.image | relative_url }}"
-                 alt="{{ news.title }}"
+                 alt="{{ news.image_alt | default: news.title | escape }}"
                  class="news-image">
           </div>
           {% if news.image_credit %}
@@ -46,7 +51,12 @@
           {% endif %}
         {% endif %}
 
-        <p class="news-content">{{ news.content | strip_html | truncatewords: ew }}</p>
+        {% if include.expandable %}
+            <div class="news-content news-full-content">{{ news.content }}</div>
+          </details>
+        {% else %}
+          <p class="news-content">{{ news.content | strip_html | truncatewords: ew }}</p>
+        {% endif %}
       </div>
 
     </li>
