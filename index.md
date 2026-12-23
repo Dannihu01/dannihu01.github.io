@@ -15,7 +15,7 @@ home: true
 <section class="home-intro" aria-labelledby="intro-title">
   <div class="home-intro-copy">
     <h2 id="intro-title" class="home-research-lead">How do we build AI that fits the people it&rsquo;s meant to serve?</h2>
-    <p>I study how developers translate people&rsquo;s needs into AI designs, and develop frameworks and algorithms for designing with affected communities. Then, I apply what we&rsquo;ve found to the real world: in healthcare, I&rsquo;m building a <strong>prenatal care planning</strong> tool and an <strong>AI scribe for physical therapy</strong>.</p>
+    <p>I study how developers identify people&rsquo;s needs and turn them into AI designs, and develop frameworks and algorithms for designing with affected communities. Then, I apply what we&rsquo;ve found to the real world: in healthcare, I&rsquo;m building a <strong>prenatal care planning</strong> tool and an <strong>AI scribe for physical therapy</strong>.</p>
     <div class="home-methods">
       <ul>
         <li>Multi-agent systems</li>
